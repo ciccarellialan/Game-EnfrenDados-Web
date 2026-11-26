@@ -334,8 +334,6 @@
           data-i18n="nav_rules">#rules</a>
         <a href="#credits" class="hover:text-ink dark:hover:text-ink-dark transition-colors"
           data-i18n="nav_credits">#credits</a>
-        <a href="#console" class="hover:text-ink dark:hover:text-ink-dark transition-colors"
-          data-i18n="nav_console">#console</a>
       </nav>
 
       <!-- Action Group -->
@@ -1132,71 +1130,6 @@
         </div>
       </div>
     </section>
-
-    <!-- SECTION 5: LIVE C++ CONSOLE MIRROR & INSPECTOR (Portfolio 3-Panel Widget) -->
-    <section id="console"
-      class="reveal-on-scroll max-w-6xl mx-auto px-4 sm:px-6 py-10 border-t border-borderLight dark:border-borderDark">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div class="flex items-center gap-3">
-          <span class="font-mono text-emerald-600 dark:text-emerald-400 font-bold text-sm">## /</span>
-          <h2 class="text-lg sm:text-xl font-bold tracking-tight" data-i18n="sec_console_title">C++ console mirror & inspector</h2>
-        </div>
-        <button type="button" onclick="copyConsoleOutput()"
-          class="px-3 py-1.5 rounded-lg border border-borderLight dark:border-borderDark bg-card dark:bg-card-dark hover:border-emerald-500/50 font-mono text-xs transition-colors"
-          data-i18n="btn_copy_console">
-          Copy Console Output
-        </button>
-      </div>
-
-      <div
-        class="rounded-2xl border border-borderLight dark:border-borderDark bg-card dark:bg-card-dark overflow-hidden shadow-sm">
-        <!-- Top Switcher Bar -->
-        <div
-          class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-paper/70 dark:bg-paper-dark/60 border-b border-borderLight dark:border-borderDark">
-          <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs">
-            <button type="button" onclick="switchInspectorTab('output')" id="insp-btn-output"
-              class="px-3 py-1.5 rounded-lg bg-card dark:bg-card-dark font-semibold text-emerald-600 dark:text-emerald-400 border border-borderLight dark:border-borderDark shadow-xs"
-              data-i18n="tab_console">Live Console Output</button>
-            <button type="button" onclick="switchInspectorTab('audit')" id="insp-btn-audit"
-              class="px-3 py-1.5 rounded-lg text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors"
-              data-i18n="tab_audit">Turn-by-Turn Audit</button>
-            <button type="button" onclick="switchInspectorTab('arch')" id="insp-btn-arch"
-              class="px-3 py-1.5 rounded-lg text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors"
-              data-i18n="tab_arch">.h / .cpp Architecture</button>
-          </div>
-          <span class="font-mono text-[10px] text-muted dark:text-muted-dark uppercase tracking-wider">
-            Game-EnfrenDados
-          </span>
-        </div>
-
-        <!-- Panel Body -->
-        <div class="p-5 bg-paper dark:bg-paper-dark font-mono text-xs leading-relaxed overflow-x-auto max-h-[420px] overflow-y-auto">
-          <!-- View 1: Live Console Output -->
-          <pre id="insp-view-output"
-            class="text-emerald-700 dark:text-emerald-400 whitespace-pre overflow-x-auto tabular-nums"></pre>
-
-          <!-- View 2: Turn-by-Turn Audit -->
-          <div id="insp-view-audit" class="hidden space-y-2.5 text-slate-700 dark:text-slate-300"></div>
-
-          <!-- View 3: Architecture Tree -->
-          <div id="insp-view-arch" class="hidden text-slate-700 dark:text-slate-300 space-y-1.5">
-            <div class="text-emerald-600 dark:text-emerald-400 font-bold">Game-EnfrenDados/</div>
-            <div>├── <span class="text-ink dark:text-ink-dark font-semibold">main.cpp</span> <span
-                class="text-muted dark:text-muted-dark">// Interactive console loop: (1) Jugar, (2) Reglas, (3) Creditos, (4) Estadisticas, (0) Salir</span></div>
-            <div>├── <span class="text-ink dark:text-ink-dark font-semibold">funciones.h</span> <span
-                class="text-muted dark:text-muted-dark">// Declarations: Menu, Jugar, tiradaDado6Caras, tiradaDado12Caras, quienComienza, jugarRonda, Creditos, Reglas, Estadisticas</span></div>
-            <div>├── <span class="text-ink dark:text-ink-dark font-semibold">funciones.cpp</span> <span
-                class="text-muted dark:text-muted-dark">// Core game loop, 3-round scoring, D12 target, D6 stock transfer, +10,000 auto-win, rlutil ASCII banners</span></div>
-            <div>├── <span class="text-ink dark:text-ink-dark font-semibold">rlutil.h</span> <span
-                class="text-muted dark:text-muted-dark">// Cross-platform terminal color utilities (Tapio Vierros)</span></div>
-            <div>├── <span class="text-ink dark:text-ink-dark font-semibold">EnfrenDados.cbp</span> <span
-                class="text-muted dark:text-muted-dark">// Code::Blocks GCC project configuration</span></div>
-            <div>└── <span class="text-emerald-600 dark:text-emerald-400 font-semibold">index.html</span> <span
-                class="text-muted dark:text-muted-dark">// Reactive HTML interface using the exact portfolio editorial color-set & particle halo</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- FOOTER -->
@@ -1229,7 +1162,6 @@
         nav_stats: '#statistics',
         nav_rules: '#rules',
         nav_credits: '#credits',
-        nav_console: '#console',
         hero_badge: 'Interactive Web Interface · Faithful C++ Game Port',
         hero_desc: 'A tactical 3-round dice duel ported directly from C++. Roll <strong class="text-ink dark:text-ink-dark">2×D12 target dice</strong>, combine your <strong class="text-ink dark:text-ink-dark">D6 stock dice</strong> to hit the exact target sum, transfer used dice to your opponent, or empty your stock for an instant <strong class="text-emerald-600 dark:text-emerald-400">+10,000 pt victory</strong>.',
         mode_label: 'Game Mode (main.cpp)',
@@ -1282,19 +1214,13 @@
         rule_3: 'Earn <strong class="text-ink dark:text-ink-dark">Target × Dice Used</strong> points. Every die used in that combination is transferred directly to your opponent\'s stock!',
         rule_4: 'Score <strong class="text-ink dark:text-ink-dark">0 points</strong> for the turn. As a penalty, you receive <strong class="text-ink dark:text-ink-dark">+1 die</strong> from your opponent (only if they have more than 1 die).',
         flow_title: 'Zero-Sum 12-Die Transfer Loop',
-        sec_credits_title: 'credits & authors',
-        sec_console_title: 'C++ console mirror & inspector',
-        btn_copy_console: 'Copy Console Output',
-        tab_console: 'Live Console Output',
-        tab_audit: 'Turn-by-Turn Audit',
-        tab_arch: '.h / .cpp Architecture'
+        sec_credits_title: 'credits & authors'
       },
       es: {
         nav_arena: '#mesa',
         nav_stats: '#estadísticas',
         nav_rules: '#reglas',
         nav_credits: '#créditos',
-        nav_console: '#consola',
         hero_badge: 'Interfaz Web Interactiva · Motor C++ EnfrenDados',
         hero_desc: 'Duelo táctico de dados a 3 rondas portado fielmente desde C++. Lanza <strong class="text-ink dark:text-ink-dark">2 dados D12 objetivo</strong>, combina tus <strong class="text-ink dark:text-ink-dark">dados stock D6</strong> para igualar la suma exacta, transfiere los dados usados al rival o vacia tu stock para una <strong class="text-emerald-600 dark:text-emerald-400">victoria automática (+10.000 pts)</strong>.',
         mode_label: 'Modo de Juego (main.cpp)',
@@ -1347,12 +1273,7 @@
         rule_3: 'Sumas <strong class="text-ink dark:text-ink-dark">Número Objetivo × Dados Usados</strong>. Todos los dados utilizados se transfieren al stock de tu contrincante.',
         rule_4: 'Sumas <strong class="text-ink dark:text-ink-dark">0 puntos</strong>. Como penalización recibes <strong class="text-ink dark:text-ink-dark">+1 dado</strong> del rival (solo si tiene más de 1 dado).',
         flow_title: 'Ciclo de Transferencia de 12 Dados',
-        sec_credits_title: 'créditos del equipo',
-        sec_console_title: 'espejo de consola C++ e inspector',
-        btn_copy_console: 'Copiar Consola',
-        tab_console: 'Salida de Consola',
-        tab_audit: 'Auditoría por Turno',
-        tab_arch: 'Arquitectura .h / .cpp'
+        sec_credits_title: 'créditos del equipo'
       }
     };
 
@@ -1421,7 +1342,6 @@
       strictLock: false,
       hintAssistant: false,
       lockPerfectRound: false,
-      inspectorTab: 'output',
       players: [
         { id: 0, name: 'Player1', score: 0, stock: 6, isCpu: false, roundPoints: [0, 0, 0] },
         { id: 1, name: 'Player2', score: 0, stock: 6, isCpu: false, roundPoints: [0, 0, 0] }
@@ -1545,7 +1465,7 @@
       if (state.consoleLines.length > 600) {
         state.consoleLines = state.consoleLines.slice(-600);
       }
-      renderConsole();
+      syncInspectorToParent();
     }
 
     /* ========================================================
@@ -2502,21 +2422,13 @@
       });
     }
 
-    function renderConsole() {
-      const pre = document.getElementById('insp-view-output');
-      pre.textContent = state.consoleLines.join('\n');
-      pre.parentElement.scrollTop = pre.parentElement.scrollHeight;
-    }
-
-    function renderAudit() {
-      const box = document.getElementById('insp-view-audit');
+    function buildAuditHtml() {
       if (state.auditLog.length === 0) {
-        box.innerHTML = `<div class="text-muted dark:text-muted-dark italic">${
+        return `<div class="text-muted dark:text-muted-dark italic">${
           state.lang === 'es' ? 'Todavía no hay turnos registrados en esta partida.' : 'No completed turns in this match yet.'
         }</div>`;
-        return;
       }
-      box.innerHTML = state.auditLog.map(item => `
+      return state.auditLog.map(item => `
         <div class="p-3 rounded-xl bg-card dark:bg-card-dark border border-borderLight dark:border-borderDark flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 text-muted dark:text-muted-dark font-bold">R${item.round}</span>
@@ -2534,24 +2446,24 @@
         </div>`).join('');
     }
 
-    /* ========================================================
-       7. INSPECTOR TABS, STATS RESET, CLIPBOARD & I18N
-       ======================================================== */
-    function switchInspectorTab(tab) {
-      state.inspectorTab = tab;
-      ['output', 'audit', 'arch'].forEach(key => {
-        const view = document.getElementById(`insp-view-${key}`);
-        const btn = document.getElementById(`insp-btn-${key}`);
-        if (key === tab) {
-          view.classList.remove('hidden');
-          btn.className = 'px-3 py-1.5 rounded-lg bg-card dark:bg-card-dark font-semibold text-emerald-600 dark:text-emerald-400 border border-borderLight dark:border-borderDark shadow-xs';
-        } else {
-          view.classList.add('hidden');
-          btn.className = 'px-3 py-1.5 rounded-lg text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors';
-        }
-      });
+    function syncInspectorToParent() {
+      if (window.parent === window) return;
+      try {
+        window.parent.postMessage({
+          type: 'enf-inspector-sync',
+          consoleOutput: state.consoleLines.join('\n'),
+          auditHtml: buildAuditHtml()
+        }, '*');
+      } catch (e) { /* ignore cross-origin/file restrictions */ }
     }
 
+    function renderAudit() {
+      syncInspectorToParent();
+    }
+
+    /* ========================================================
+       7. STATS RESET, TOAST & I18N
+       ======================================================== */
     function clearAllStats() {
       stats = {
         maxScore: 0,
@@ -2566,26 +2478,6 @@
       saveStoredStats();
       renderStats();
       showToast(state.lang === 'es' ? 'Estadísticas reiniciadas' : 'Records cleared');
-    }
-
-    function copyConsoleOutput() {
-      const txt = document.getElementById('insp-view-output').textContent;
-      const msg = state.lang === 'es' ? 'Salida de consola copiada' : 'Console output copied!';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallbackCopy(txt, msg));
-      } else {
-        fallbackCopy(txt, msg);
-      }
-    }
-
-    function fallbackCopy(text, msg) {
-      const el = document.createElement('textarea');
-      el.value = text;
-      document.body.appendChild(el);
-      el.select();
-      document.execCommand('copy');
-      document.body.removeChild(el);
-      showToast(msg);
     }
 
     let toastTimer = null;
@@ -2677,6 +2569,8 @@
     window.addEventListener('message', (event) => {
       if (event.data && event.data.type === 'portfolio-theme-sync') {
         applyTheme(event.data.theme, false);
+      } else if (event.data && event.data.type === 'enf-inspector-request') {
+        syncInspectorToParent();
       }
     });
 
@@ -2758,8 +2652,7 @@
     renderHUD();
     renderStats();
     renderRoundChart();
-    renderConsole();
-    renderAudit();
+    syncInspectorToParent();
 
     /* ========================================================
        9. ORGANIC FLOATING PARTICLES & CURSOR REPULSION HALO
