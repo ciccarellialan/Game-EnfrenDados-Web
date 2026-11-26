@@ -426,11 +426,101 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- UNIFIED MATCH ARENA & LIVE MATCH HUD CARD -->
+      <div
+        class="bg-card dark:bg-card-dark rounded-2xl border border-borderLight dark:border-borderDark shadow-sm overflow-hidden flex flex-col">
 
-        <!-- LEFT COLUMN (8 cols): MAIN INTERACTIVE ARENA CARD -->
+        <!-- INTEGRATED LIVE MATCH HUD HEADER -->
         <div
-          class="lg:col-span-8 bg-card dark:bg-card-dark rounded-2xl border border-borderLight dark:border-borderDark p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-5 min-h-[470px]">
+          class="px-4 sm:px-5 py-3.5 bg-paper/70 dark:bg-paper-dark/60 border-b border-borderLight dark:border-borderDark space-y-3">
+          <!-- Top Bar: HUD Title, Round Stepper & Dice Pool -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-semibold text-ink dark:text-ink-dark uppercase tracking-wider"
+                data-i18n="hud_title">Live Match HUD</span>
+              <span
+                class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 text-muted dark:text-muted-dark">funciones.cpp</span>
+            </div>
+
+            <!-- Round Stepper (1 -> 2 -> 3) -->
+            <div class="flex items-center gap-1.5 font-mono text-[11px]">
+              <div id="hud-round-1"
+                class="py-1 px-3 rounded-lg text-center border border-borderLight dark:border-borderDark bg-card dark:bg-card-dark text-muted dark:text-muted-dark font-semibold transition-all">
+                R1
+              </div>
+              <div id="hud-round-2"
+                class="py-1 px-3 rounded-lg text-center border border-borderLight dark:border-borderDark bg-card dark:bg-card-dark text-muted dark:text-muted-dark font-semibold transition-all">
+                R2
+              </div>
+              <div id="hud-round-3"
+                class="py-1 px-3 rounded-lg text-center border border-borderLight dark:border-borderDark bg-card dark:bg-card-dark text-muted dark:text-muted-dark font-semibold transition-all">
+                R3
+              </div>
+            </div>
+
+            <!-- Dice Pool Status -->
+            <div class="flex items-center gap-2 font-mono text-[11px]">
+              <span class="text-muted dark:text-muted-dark hidden sm:inline" data-i18n="engine_status">Dice Pool</span>
+              <span id="hud-pool-status"
+                class="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold tabular-nums">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span>12 D6 Total</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Player Scorecards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Player 1 Live Scorecard -->
+            <div id="hud-card-p1"
+              class="px-3.5 py-2.5 rounded-xl bg-card dark:bg-card-dark border border-borderLight dark:border-borderDark transition-all">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 truncate">
+                      <span id="hud-dot-p1" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                      <span id="hud-name-p1" class="truncate">Player1</span>
+                    </span>
+                    <span id="hud-order-p1" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 text-muted dark:text-muted-dark">P1</span>
+                  </div>
+                  <div id="hud-pips-p1" class="flex flex-wrap gap-1 mt-1.5"></div>
+                </div>
+                <div class="text-right font-mono tabular-nums shrink-0">
+                  <div id="hud-score-p1" class="text-xl font-bold leading-none text-ink dark:text-ink-dark">0</div>
+                  <div class="text-[11px] text-muted dark:text-muted-dark mt-1">
+                    <span id="hud-stock-p1" class="font-bold text-emerald-600 dark:text-emerald-400">6</span> D6
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Player 2 Live Scorecard -->
+            <div id="hud-card-p2"
+              class="px-3.5 py-2.5 rounded-xl bg-card dark:bg-card-dark border border-borderLight dark:border-borderDark transition-all">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5 truncate">
+                      <span id="hud-dot-p2" class="w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
+                      <span id="hud-name-p2" class="truncate">Player2</span>
+                    </span>
+                    <span id="hud-order-p2" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 text-muted dark:text-muted-dark">P2</span>
+                  </div>
+                  <div id="hud-pips-p2" class="flex flex-wrap gap-1 mt-1.5"></div>
+                </div>
+                <div class="text-right font-mono tabular-nums shrink-0">
+                  <div id="hud-score-p2" class="text-xl font-bold leading-none text-ink dark:text-ink-dark">0</div>
+                  <div class="text-[11px] text-muted dark:text-muted-dark mt-1">
+                    <span id="hud-stock-p2" class="font-bold text-indigo-600 dark:text-indigo-400">6</span> D6
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN INTERACTIVE ARENA BODY -->
+        <div class="p-5 sm:p-6 flex flex-col justify-between gap-5">
 
           <!-- PHASE 1: SETUP VIEW -->
           <div id="view-setup" class="flex flex-col justify-between flex-1 gap-6">
@@ -704,127 +794,52 @@
 
         </div>
 
-        <!-- RIGHT COLUMN (4 cols): LIVE MATCH HUD & ENGINE SETTINGS -->
+        <!-- INTEGRATED ENGINE OPTIONS FOOTER -->
         <div
-          class="lg:col-span-4 bg-card dark:bg-card-dark rounded-2xl border border-borderLight dark:border-borderDark p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-5">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-borderLight dark:border-borderDark">
-              <span class="font-mono text-xs font-semibold text-ink dark:text-ink-dark uppercase tracking-wider"
-                data-i18n="hud_title">Live Match HUD</span>
-              <span
-                class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 text-muted dark:text-muted-dark">funciones.cpp</span>
-            </div>
-
-            <!-- Round Stepper (1 -> 2 -> 3) -->
-            <div class="grid grid-cols-3 gap-2 font-mono text-xs">
-              <div id="hud-round-1"
-                class="py-1.5 px-2 rounded-xl text-center border border-borderLight dark:border-borderDark bg-paper dark:bg-paper-dark text-muted dark:text-muted-dark font-semibold transition-all">
-                R1
-              </div>
-              <div id="hud-round-2"
-                class="py-1.5 px-2 rounded-xl text-center border border-borderLight dark:border-borderDark bg-paper dark:bg-paper-dark text-muted dark:text-muted-dark font-semibold transition-all">
-                R2
-              </div>
-              <div id="hud-round-3"
-                class="py-1.5 px-2 rounded-xl text-center border border-borderLight dark:border-borderDark bg-paper dark:bg-paper-dark text-muted dark:text-muted-dark font-semibold transition-all">
-                R3
-              </div>
-            </div>
-
-            <!-- Player 1 Live Scorecard -->
-            <div id="hud-card-p1"
-              class="p-3.5 rounded-xl bg-paper dark:bg-paper-dark border border-borderLight dark:border-borderDark transition-all">
-              <div class="flex items-center justify-between mb-1">
-                <span class="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 truncate">
-                  <span id="hud-dot-p1" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span id="hud-name-p1" class="truncate">Player1</span>
-                </span>
-                <span id="hud-order-p1" class="font-mono text-[10px] text-muted dark:text-muted-dark">P1</span>
-              </div>
-              <div class="flex items-baseline justify-between font-mono tabular-nums">
-                <span id="hud-score-p1" class="text-2xl font-bold text-ink dark:text-ink-dark">0</span>
-                <span class="text-[11px] text-muted dark:text-muted-dark">
-                  <span id="hud-stock-p1" class="font-bold text-emerald-600 dark:text-emerald-400">6</span> D6
-                </span>
-              </div>
-              <div id="hud-pips-p1" class="flex flex-wrap gap-1 mt-2"></div>
-            </div>
-
-            <!-- Player 2 Live Scorecard -->
-            <div id="hud-card-p2"
-              class="p-3.5 rounded-xl bg-paper dark:bg-paper-dark border border-borderLight dark:border-borderDark transition-all">
-              <div class="flex items-center justify-between mb-1">
-                <span class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5 truncate">
-                  <span id="hud-dot-p2" class="w-2 h-2 rounded-full bg-indigo-500"></span>
-                  <span id="hud-name-p2" class="truncate">Player2</span>
-                </span>
-                <span id="hud-order-p2" class="font-mono text-[10px] text-muted dark:text-muted-dark">P2</span>
-              </div>
-              <div class="flex items-baseline justify-between font-mono tabular-nums">
-                <span id="hud-score-p2" class="text-2xl font-bold text-ink dark:text-ink-dark">0</span>
-                <span class="text-[11px] text-muted dark:text-muted-dark">
-                  <span id="hud-stock-p2" class="font-bold text-indigo-600 dark:text-indigo-400">6</span> D6
-                </span>
-              </div>
-              <div id="hud-pips-p2" class="flex flex-wrap gap-1 mt-2"></div>
-            </div>
-
-            <!-- Engine Options -->
-            <div class="space-y-2.5 pt-2 border-t border-borderLight dark:border-borderDark">
-              <label
-                class="flex items-start gap-2.5 p-2.5 rounded-xl bg-paper/70 dark:bg-paper-dark/60 border border-borderLight/80 dark:border-borderDark/80 cursor-pointer">
-                <input id="strict-lock-toggle" type="checkbox" class="mt-0.5 accent-emerald-500 cursor-pointer" />
-                <div>
-                  <div class="font-mono text-xs font-semibold text-ink dark:text-ink-dark" data-i18n="strict_lock_title">
-                    Strict C++ Console Lock
-                  </div>
-                  <div class="text-[11px] text-muted dark:text-muted-dark leading-snug mt-0.5"
-                    data-i18n="strict_lock_desc">
-                    Selected dice immediately turn into [X] and cannot be deselected.
-                  </div>
+          class="px-4 sm:px-5 py-3 bg-paper/70 dark:bg-paper-dark/60 border-t border-borderLight dark:border-borderDark">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <label
+              class="flex items-start gap-2.5 p-2.5 rounded-xl bg-card dark:bg-card-dark border border-borderLight/80 dark:border-borderDark/80 cursor-pointer">
+              <input id="strict-lock-toggle" type="checkbox" class="mt-0.5 accent-emerald-500 cursor-pointer" />
+              <div>
+                <div class="font-mono text-xs font-semibold text-ink dark:text-ink-dark" data-i18n="strict_lock_title">
+                  Strict C++ Console Lock
                 </div>
-              </label>
-
-              <label
-                class="flex items-start gap-2.5 p-2.5 rounded-xl bg-paper/70 dark:bg-paper-dark/60 border border-borderLight/80 dark:border-borderDark/80 cursor-pointer">
-                <input id="hint-assistant-toggle" type="checkbox" class="mt-0.5 accent-emerald-500 cursor-pointer" />
-                <div>
-                  <div class="font-mono text-xs font-semibold text-ink dark:text-ink-dark" data-i18n="hint_title">
-                    Subset-Sum Assistant
-                  </div>
-                  <div class="text-[11px] text-muted dark:text-muted-dark leading-snug mt-0.5"
-                    data-i18n="hint_desc">
-                    Show if a valid combination exists and unlock the Best Combo helper.
-                  </div>
+                <div class="text-[11px] text-muted dark:text-muted-dark leading-snug mt-0.5"
+                  data-i18n="strict_lock_desc">
+                  Selected dice immediately turn into [X] and cannot be deselected.
                 </div>
-              </label>
+              </div>
+            </label>
 
-              <label
-                class="flex items-start gap-2.5 p-2.5 rounded-xl bg-paper/70 dark:bg-paper-dark/60 border border-borderLight/80 dark:border-borderDark/80 hover:border-amber-500/40 transition-colors cursor-pointer">
-                <input id="perfect-round-toggle" type="checkbox" class="mt-0.5 accent-amber-500 cursor-pointer" />
-                <div>
-                  <div class="font-mono text-xs font-semibold text-ink dark:text-ink-dark flex items-center gap-1.5">
-                    <span data-i18n="perfect_lock_title">Lock Perfect Round</span>
-                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold">+10K</span>
-                  </div>
-                  <div class="text-[11px] text-muted dark:text-muted-dark leading-snug mt-0.5"
-                    data-i18n="perfect_lock_desc">
-                    Guarantee all stock dice sum to the 2×D12 target for an automatic victory opportunity.
-                  </div>
+            <label
+              class="flex items-start gap-2.5 p-2.5 rounded-xl bg-card dark:bg-card-dark border border-borderLight/80 dark:border-borderDark/80 cursor-pointer">
+              <input id="hint-assistant-toggle" type="checkbox" class="mt-0.5 accent-emerald-500 cursor-pointer" />
+              <div>
+                <div class="font-mono text-xs font-semibold text-ink dark:text-ink-dark" data-i18n="hint_title">
+                  Subset-Sum Assistant
                 </div>
-              </label>
-            </div>
-          </div>
+                <div class="text-[11px] text-muted dark:text-muted-dark leading-snug mt-0.5"
+                  data-i18n="hint_desc">
+                  Show if a valid combination exists and unlock the Best Combo helper.
+                </div>
+              </div>
+            </label>
 
-          <!-- Status Footer -->
-          <div
-            class="pt-3 border-t border-borderLight dark:border-borderDark flex items-center justify-between font-mono text-[11px]">
-            <span class="text-muted dark:text-muted-dark" data-i18n="engine_status">Dice Pool</span>
-            <span id="hud-pool-status"
-              class="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold tabular-nums">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              <span>12 D6 Total</span>
-            </span>
+            <label
+              class="flex items-start gap-2.5 p-2.5 rounded-xl bg-card dark:bg-card-dark border border-borderLight/80 dark:border-borderDark/80 hover:border-amber-500/40 transition-colors cursor-pointer">
+              <input id="perfect-round-toggle" type="checkbox" class="mt-0.5 accent-amber-500 cursor-pointer" />
+              <div>
+                <div class="font-mono text-xs font-semibold text-ink dark:text-ink-dark flex items-center gap-1.5">
+                  <span data-i18n="perfect_lock_title">Lock Perfect Round</span>
+                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold">+10K</span>
+                </div>
+                <div class="text-[11px] text-muted dark:text-muted-dark leading-snug mt-0.5"
+                  data-i18n="perfect_lock_desc">
+                  Guarantee all stock dice sum to the 2×D12 target for an automatic victory opportunity.
+                </div>
+              </div>
+            </label>
           </div>
         </div>
 
@@ -2288,8 +2303,8 @@
       // Active highlight
       const c1 = document.getElementById('hud-card-p1');
       const c2 = document.getElementById('hud-card-p2');
-      c1.className = `p-3.5 rounded-xl bg-paper dark:bg-paper-dark border transition-all ${activeId === 0 ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-borderLight dark:border-borderDark'}`;
-      c2.className = `p-3.5 rounded-xl bg-paper dark:bg-paper-dark border transition-all ${activeId === 1 ? 'border-indigo-500 ring-2 ring-indigo-500/20' : 'border-borderLight dark:border-borderDark'}`;
+      c1.className = `px-3.5 py-2.5 rounded-xl bg-card dark:bg-card-dark border transition-all ${activeId === 0 ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-borderLight dark:border-borderDark'}`;
+      c2.className = `px-3.5 py-2.5 rounded-xl bg-card dark:bg-card-dark border transition-all ${activeId === 1 ? 'border-indigo-500 ring-2 ring-indigo-500/20' : 'border-borderLight dark:border-borderDark'}`;
 
       // Visual stock pips
       const makePips = (count, colorCls) => {
@@ -2303,11 +2318,11 @@
       for (let r = 1; r <= 3; r++) {
         const el = document.getElementById(`hud-round-${r}`);
         if (state.phase === 'turn' && r === state.round) {
-          el.className = 'py-1.5 px-2 rounded-xl text-center border border-emerald-500 bg-emerald-500 text-white font-bold shadow-xs transition-all';
+          el.className = 'py-1 px-3 rounded-lg text-center border border-emerald-500 bg-emerald-500 text-white font-bold shadow-xs transition-all';
         } else if ((state.phase === 'turn' && r < state.round) || state.phase === 'gameover') {
-          el.className = 'py-1.5 px-2 rounded-xl text-center border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold transition-all';
+          el.className = 'py-1 px-3 rounded-lg text-center border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold transition-all';
         } else {
-          el.className = 'py-1.5 px-2 rounded-xl text-center border border-borderLight dark:border-borderDark bg-paper dark:bg-paper-dark text-muted dark:text-muted-dark font-semibold transition-all';
+          el.className = 'py-1 px-3 rounded-lg text-center border border-borderLight dark:border-borderDark bg-card dark:bg-card-dark text-muted dark:text-muted-dark font-semibold transition-all';
         }
       }
 
